@@ -27,6 +27,10 @@ button.add:not(.link){flex:none;padding:9px 15px;min-height:37px}.result button.
 @media(max-width:715px){.results{grid-template-columns:minmax(0,1fr)}.bar{margin-bottom:20px}.tools{gap:7px}.tools button:not(.link),nav button:not(.link),.topbar button:not(.link){padding:11px 14px}nav{gap:7px}#protein{gap:9px 14px}.result{padding:14px 2px}dialog{padding:0 16px 12px}.listrow{gap:12px}.listrow button.dish{flex-basis:100%}.search{gap:8px;padding:10px}.search svg{width:19px}#q{font-size:16px}.sectionTitle{font-size:20px}dialog h2{font-size:24px}.bar .tools{width:100%}#cartBtn{margin-right:auto}}
 @media print{.tools,.noprint,footer,dialog,#saveinfo,body.printing>*:not(#paper){display:none!important}body.printing #paper{display:block!important}.item:has(input:checked){color:var(--done)}.groups section{break-inside:auto}.groups h3{break-after:avoid}.item,li{break-inside:avoid}.bar{margin-bottom:10px}.cols{columns:2}.listrow{break-inside:avoid}.listrow .dish{display:block!important}.bar .mark{margin:0}#shop{border:0}#paper h3{font-size:13pt}#paper p{font-size:10pt}#paper .link{display:none}}
 #shopBtn:disabled{background:var(--alt);border-color:var(--line2);color:var(--muted);cursor:default}#recipes .meta{white-space:normal}.groups h3{break-after:avoid}.tools button{white-space:nowrap}#recipe:focus{outline:none}#q{font-size:16px}@media screen and (max-width:480px){dialog .topbar{gap:7px;flex-wrap:nowrap}dialog .topbar .flex{gap:9px}dialog .topbar .link{font-size:13px}dialog .topbar button.solid:not(.link){font-size:14px;padding:10px 12px}.listrow .dish{min-width:100%!important}.bar .tools{justify-content:space-between}} 
+
+.servingTools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}.servingTools button:not(.link){padding:11px 16px}.servingTools #random{padding:13px 22px}#servingFilter{gap:7px}.settingGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.settingGrid label,.sizeLabel{font-size:14px;font-weight:500;min-width:0}.settingGrid select,.settingGrid input,.sizeLabel select{display:block;width:100%;margin-top:5px;height:42px;font:400 16px Inter,system-ui,sans-serif;background:var(--field);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:5px 9px}.settingGrid input{cursor:text}.sizeLabel select{width:auto;max-width:100%;font-size:14px}.options{gap:8px 20px;margin-top:14px}.options label{display:flex;align-items:center;gap:5px;font-size:14px}#planner{width:min(94vw,800px)}#planner h2{margin:0}#notice{font-size:14px;color:var(--accent2)}#planNotes{margin:12px 0 16px}.planDay{margin-top:16px;break-inside:avoid}.planDay h3{margin:0;padding:9px 12px;background:var(--alt);font-size:16px}.planLine{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:8px;padding:11px;border-bottom:1px solid var(--line)}.planLine .dish{font-size:15px!important}.planLine strong{font-size:14px;font-weight:500}.schedule{color:var(--muted);font-size:13px;font-weight:500;flex-basis:100%}.listrow:has(.schedule){row-gap:6px}.partInfo{margin:10px 0;padding:10px 12px;background:var(--alt);font-size:14px}.sizeLabel{display:inline-block}#cart .listrow .sizeLabel select{margin:0}#recipe .sizeLabel select{display:inline-block;margin-left:10px}.options input{flex-shrink:0}#draft{margin-bottom:12px}.planActions{position:sticky;bottom:0;background:var(--panel);padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){.servingTools button:not(.link){font-size:14px;padding:10px 12px}.servingTools #random{width:100%}.planLine{grid-template-columns:1fr auto;gap:4px;padding:10px 4px}.planLine strong{grid-column:span 2;color:var(--muted);font-size:12px}.settingGrid{gap:10px}.settingGrid select{font-size:15px;padding:4px}#mealSetup{grid-template-columns:1fr}.planActions button:not(.link){padding:11px 13px}.planActions{bottom:-2px}.listrow{gap:10px}.sizeLabel{max-width:100%}#recipe .sizeLabel select{margin-left:0;display:block}}
+@media print{.servingTools,.sizeLabel{display:none!important}.planLine .dish{display:block!important}}
 </style>
 <body><header class="bar"><div class="mark"><b>Family</b> <span>Kitchen</span></div>
 <div class="tools"><button id="back" onclick="view('browse')" hidden>Back to recipes</button><button id="cartBtn" onclick="view('cart')">My list (0)</button><button id="shopBtn" class="solid" onclick="view('shop')">Shopping list</button></div></header>
@@ -34,18 +38,33 @@ button.add:not(.link){flex:none;padding:9px 15px;min-height:37px}.result button.
 <main id="browse">
 <h1>What would you like to cook?</h1>
 <div class="search" role="search"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="q" type="search" aria-label="Search recipes by name, ingredient or code" placeholder="Search recipes or ingredients" autocomplete="off"><button class="link" id="clear" onclick="clearText()" hidden>Clear</button></div>
-<p class="muted">Select a recipe name for the full method. Use <b>+ Add</b> to build your shopping list.</p>
+<p class="muted">Filter by original servings or change quantities inside a recipe. Use <b>+ Add</b> to build your shopping list.</p>
 <nav id="tabs" aria-label="Meal type"></nav>
 <div id="protein" class="flex" role="group" aria-label="Protein"></div>
+<div class="servingTools"><div id="servingFilter" class="flex" role="group" aria-label="Original recipe servings"></div><button class="solid" id="random" onclick="startPlan()">Choose random</button></div>
 <div id="status"><span id="matches" aria-live="polite"></span><button class="link" id="reset" onclick="resetSearch()">Reset filters</button></div>
 <div id="results"></div>
 </main>
 <main id="cart" hidden><div class="topbar"><h1>My list</h1><button class="link" id="clearAll" onclick="clearList()">Clear list</button></div>
-<p class="muted" id="cartHint">Choose how many times to make each recipe. Tick <b>+ Mum</b> for an extra adult at a shared meal.</p>
-<div id="recipes"></div><div class="flex bottom" id="generate"><button class="solid" onclick="view('shop')">Generate shopping list</button><button onclick="view('browse')">Add more recipes</button></div></main>
+<p class="muted" id="cartHint">Change the serving size or number of batches below. Adjustments apply to the recipe and the shopping list.</p>
+<div id="agenda"></div><div id="recipes"></div><div class="flex bottom" id="generate"><button class="solid" onclick="view('shop')">Generate shopping list</button><button onclick="view('browse')">Add more recipes</button></div></main>
 <main id="shop" hidden><div class="topbar"><h1>Shopping list</h1><div class="tools" id="actions"><button onclick="clearTicks()">Clear ticks</button><button onclick="copyList()" id="copy">Copy list</button><button onclick="window.print()" class="solid">Print list</button></div></div>
 <div id="groceries"></div><div id="copyNote" aria-live="polite"></div></main>
 <footer id="saveinfo"></footer>
+
+<dialog id="planner" aria-labelledby="planTitle">
+<div class="topbar"><h2 id="planTitle">Choose random</h2><button class="link" onclick="endPlan()">Close</button></div>
+<div class="settingGrid">
+<label>Days <input type="number" id="numDays" value="7" min="1" max="28" step="1" oninput="invalidate()" required></label>
+<label>Meals per day<select id="mealCount" onchange="setSlots()"><option value="1">1 meal</option><option value="2" selected>2 meals</option><option value="3">3 meals</option></select></label>
+</div>
+<div id="mealSetup" class="settingGrid"></div>
+<div class="flex options"><label><input id="soups" type="checkbox" checked onchange="invalidate()"> Include ciorbă</label><label><input type="checkbox" id="repeat" onchange="invalidate()"> Allow repeats if needed</label></div>
+<p class="muted" id="planNotes"></p>
+<div class="flex"><button id="roll" class="solid" onclick="makePlan()">Generate menu</button><button id="keep" onclick="commitPlan()" hidden>Add to my list</button></div>
+<p role="status" id="notice"></p>
+<div id="draft"></div>
+</dialog>
 <dialog id="recipe" aria-labelledby="recipeName"><div class="topbar"><button class="link" onclick="closeDish()">Close</button><div class="flex"><button class="link" onclick="printDish()">Print recipe</button><button class="solid" id="choice" onclick="toggle(current)">Add to list</button></div></div><div id="inside"></div></dialog>
 <div id="paper" hidden></div>
 <script>
@@ -56,10 +75,14 @@ const modes=['All recipes','Breakfast','Lunch & dinner','Ciorbă','Snacks','Baki
 const proteins=['Fish & seafood','Poultry','Beef','Pork','Eggs & beans','Vegetarian'];
 const order=[...proteins,'Breakfast','Snacks','Baking'];
 const savedKey='family-kitchen-recipes-v1';
+let serving='',sizes={},preview=null;
 let selected={},ticks={},mode=0,protein='',current='',active='browse',stay=0,stored=true;
 try{
  const state=JSON.parse(localStorage.getItem(savedKey)||'{}');
- for(const [k,v] of Object.entries(state.selected||{}))if(Object.hasOwn(book,k)&&Number.isInteger(v.n)&&v.n>0&&v.n<=99)selected[k]={n:v.n,mum:!!v.mum&&shared(k)};
+ for(const [k,v] of Object.entries(state.selected||{}))if(Object.hasOwn(book,k)&&Number.isInteger(v.n)&&v.n>0&&v.n<=99){
+  const size=validSize(k,v.size)?v.size:(v.mum&&shared(k)?'three':original(k));
+  selected[k]={n:v.n,size,mum:size==='three',slots:Array.isArray(v.slots)?v.slots.filter(r=>Number.isSafeInteger(r?.day)&&r.day>0&&['Breakfast','Lunch','Dinner'].includes(r.meal)).slice(0,v.n):[]}
+ }
  ticks=state.ticks||{};
 }catch{stored=false}
 function save(){
@@ -78,19 +101,90 @@ for(const [k,d] of Object.entries(book)){
 function matches(k){
  const d=book[k],q=fold($('q').value).replace(/\bchorba\b/g,'ciorba');
  if(mode===1&&k[0]!=='B'||mode===2&&!isMain(k)||mode===3&&k[0]!=='C'||mode===4&&k[0]!=='S'||mode===5&&k[0]!=='A')return false;
+ if(serving&&original(k)!==serving)return false;
  if(protein&&d.group!==protein)return false;
  return q.split(' ').every(w=>!w||(/^[blwdacs]\d+$/.test(w)?k.toLowerCase()===w:words[k].includes(w)))
 }
-function unit(k){return ({L:'1 adult',W:'1 adult + 1 child',D:'1 adult + 1 child',C:'4 bowls',B:'1 child',S:'1 child',A:book[k].makes})[k[0]]}
+const sizeNames={solo:'1 adult',pair:'1 adult + 1 child',three:'2 adults + 1 child',batch:'4 bowls',child:'1 child'};
+function original(k){return ({L:'solo',D:'pair',W:'pair',B:'child',S:'child',C:'batch',A:'bake'})[k[0]]}
+function validSize(k,s){return 'LWDC'.includes(k[0])?(['solo','pair','three'].includes(s)||k[0]==='C'&&s==='batch'):s===original(k)}
+function sizeFor(k){return (preview&&preview.k===k?preview.size:null)||selected[k]?.size||sizes[k]||original(k)}
+function unit(k,size=sizeFor(k)){return sizeNames[size]||book[k].makes}
+function factor(k,s){
+ if(s===original(k))return 1;
+ const portion={solo:1,pair:1.6,three:2.56,batch:4};
+ return portion[s]/portion[original(k)]
+}
+function scaled(n,u,k,m){
+ if(m===1)return n;
+ if(!u||u==='leaves'||u==='pinches')return Math.max(1,Math.round(n*m));
+ if(u==='g'||u==='ml')return Math.max(1,Math.round(n*m));
+ return Math.max(.125,Math.round(n*m*8)/8)
+}
+function portions(k,s=sizeFor(k)){
+ const d=book[k],m=factor(k,s);
+ return {m,items:d.items.map(([n,u,key])=>[scaled(n,u,key,m),u,key]),pantry:d.pantry.map(([n,u,key])=>[scaled(n,u,key,m),u,key])}
+}
+function displayExtras(d,part){
+ if(part.m===1)return d.extras;
+ let i=0;
+ return d.extras.map(t=>{
+  if(/water/.test(t))return resizeText(t,part.m);
+  const a=part.pantry[i++];if(!a)return t;
+  if(a[1]==='cloves')return format(a[0],a[1])+' of garlic';
+  if(a[1]==='leaves')return amount(a[0])+' bay '+(a[0]===1?'leaf':'leaves');
+  return format(a[0],a[1])+' '+a[2]
+ })
+}
+function resizeText(t,m){
+ if(m===1)return t;
+ return t.replace(/(\d+(?:\.\d+)?) (ml|tsp|tbsp|g)\b/g,(_,n,u)=>format(scaled(Number(n),u,'',m),u))
+}
+function method(k,d,m){
+ if(m===1)return d.steps;
+ return d.steps.map(s=>{
+ let t=resizeText(s,m);
+ if(k==='C3')t=t.replace('18 to 20 small',Math.round(19*m)+' small');
+ if(k==='C6')t=t.replace('Add one clove','Add a little of the garlic');
+ if(k==='D4')t=t.replace('12 walnut',Math.round(12*m)+' walnut');
+ if(k==='D11')t=t.replace('8 flat',Math.round(8*m)+' flat');
+ if(k==='D19')t=t.replace('6 equal',Math.round(6*m)+' equal');
+ if(k==='L18')t=t.replace('four small',Math.round(4*m)+' small');
+ return t.replace(/two (medium wraps|small whole pita breads|pita breads|salmon fillets|whole pita breads)/gi,'the $1').replace('two pieces of similar thickness','pieces of similar thickness').replace('two even portions','even portions').replace('two shallow spaces','shallow spaces').replace('two patties','patties').replace('one large wrap','the wraps').replace('both half-moons','the folded wraps')
+ })
+}
+function optionList(list,s){return list.map(x=>'<option value="'+x+'" '+(x===s?'selected':'')+'>'+sizeNames[x]+'</option>').join('')}
+function sizePicker(k,cartMode=false){
+ if(!isMain(k)||preview&&!cartMode)return '';
+ return '<label class="sizeLabel">'+(cartMode?'':'Servings')+'<select class="portion" aria-label="Servings for '+k+'" data-size="'+k+'">'+optionList(k[0]==='C'?['batch','solo','pair','three']:['solo','pair','three'],sizeFor(k))+'</select></label>'
+}
+document.addEventListener('change',e=>{const k=e.target.dataset?.size;if(k)setSize(k,e.target.value)});
+function setSize(k,s){
+ if(!validSize(k,s))return;
+ sizes[k]=s;
+ if(selected[k])Object.assign(selected[k],{size:s,mum:s==='three'});
+ redraw();if($('recipe').open)fillDish()
+}
+function portionFilter(s){
+ serving=s;
+ if(s&&[1,3,4,5].includes(mode))mode=0;
+ filters();browse()
+}
+function servingButtons(){
+ $('servingFilter').innerHTML='<small>Original servings</small>'+['','solo','pair'].map(s=>'<button aria-pressed="'+(s===serving)+'" data-filter="'+s+'">'+(sizeNames[s]||'All')+'</button>').join('')
+}
+function randomLabel(k,s){return unit(k,s)+(k[0]==='C'&&s!=='batch'?' · scaled soup':'')}
+
 function time(k){return book[k].mins+' min'+(k[0]==='A'?' baking':'')}
 function filters(){
+ servingButtons();
  $('tabs').innerHTML=modes.map((s,i)=>'<button aria-pressed="'+(i===mode)+'" onclick="choose('+i+')">'+s+'</button>').join('');
  $('protein').hidden=![0,2,3].includes(mode);
  $('protein').innerHTML=['',...proteins].filter(g=>mode!==3||g!=='Pork').map(g=>'<button class="link" aria-pressed="'+(g===protein)+'" onclick="pickProtein('+proteins.indexOf(g)+')">'+(g||'All proteins')+'</button>').join('')
 }
-function choose(n){mode=n;protein='';filters();browse()}
+function choose(n){if([1,3,4,5].includes(n))serving='';mode=n;protein='';filters();browse()}
 function pickProtein(i){protein=proteins[i]||'';filters();browse()}
-function resetSearch(){$('q').value='';choose(0);$('q').focus()}
+function resetSearch(){serving='';$('q').value='';choose(0);$('q').focus()}
 function clearText(){$('q').value='';browse();$('q').focus()}
 function dish(k){
  const d=book[k];return '<button class="dish" data-open="'+k+'"><span class="name">'+d.name+'</span>'+(d.desc?'<span class="desc">'+d.desc+'</span>':'')+'<span class="meta">'+k+' · '+time(k)+' · '+(active==='cart'&&selected[k]?.mum?'2 adults + 1 child':unit(k))+'</span></button>'
@@ -101,7 +195,7 @@ function browse(){
  const query=fold($('q').value);
  $('matches').textContent=found.length+' recipe'+(found.length===1?'':'s');
  $('clear').hidden=!$('q').value;
- $('reset').hidden=!mode&&!protein&&!$('q').value;
+ $('reset').hidden=!mode&&!protein&&!serving&&!$('q').value;
  const sorted=order.slice();
  if(query)sorted.sort((a,b)=>Number(found.some(k=>book[k].group===b&&fold(book[k].name)===query))-Number(found.some(k=>book[k].group===a&&fold(book[k].name)===query)));
  $('results').innerHTML=sorted.map(g=>{
@@ -116,6 +210,7 @@ $('q').addEventListener('input',browse);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const ks=Object.keys(book).filter(matches);const exact=ks.find(k=>fold(book[k].name)===fold($('q').value));if(exact||ks.length===1)openDish(exact||ks[0])}});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.filter!==undefined)portionFilter(b.dataset.filter);
  if(b.dataset.open)openDish(b.dataset.open);
  if(b.dataset.toggle)toggle(b.dataset.toggle);
  if(b.dataset.step)change(b.dataset.step,Number(b.value))
@@ -133,40 +228,45 @@ function redraw(){
  save()
 }
 function toggle(k){
- if(selected[k])delete selected[k];else selected[k]={n:1,mum:false};
+ if(selected[k]){delete selected[k];delete sizes[k]}else selected[k]={n:1,mum:sizeFor(k)==='three',size:sizeFor(k),slots:[]};
  redraw();if($('recipe').open)fillDish()
 }
-function change(k,by){selected[k].n=Math.min(99,Math.max(1,selected[k].n+by));redraw()}
-function clearList(){if(confirm('Remove all recipes and clear shopping ticks?')){selected={};ticks={};redraw()}}
+function change(k,by){selected[k].n=Math.min(99,Math.max(1,selected[k].n+by));if(selected[k].slots?.length>selected[k].n)selected[k].slots.pop();redraw()}
+function clearList(){if(confirm('Remove all recipes and clear shopping ticks?')){selected={};sizes={};ticks={};redraw()}}
 function cart(){
  const ks=Object.keys(selected);
  for(const id of ['clearAll','cartHint','generate'])$(id).hidden=!ks.length;
+ $('agenda').innerHTML=calendar();
  $('recipes').innerHTML=ks.map(k=>{
  const {n,mum}=selected[k];
- return '<div class="listrow">'+dish(k)+(shared(k)?'<label class="join"><input type="checkbox" '+(mum?'checked':'')+' onchange="setMum(this.value,this.checked)" value="'+k+'">+ Mum</label>':'')+'<div class="counter"><button data-step="'+k+'" value="-1" aria-label="One fewer '+k+'" '+(n<=1?'disabled':'')+'>−</button><b>'+n+' ×</b><button data-step="'+k+'" value="1" aria-label="One more '+k+'" '+(n>=99?'disabled':'')+'>+</button></div><button class="link" data-toggle="'+k+'">Remove</button></div>'
+ return '<div class="listrow">'+dish(k)+sizePicker(k,true)
++'<div class="counter"><button data-step="'+k+'" value="-1" aria-label="One fewer '+k+'" '+(n<=1?'disabled':'')+'>−</button><b>'+n+' ×</b><button data-step="'+k+'" value="1" aria-label="One more '+k+'" '+(n>=99?'disabled':'')+'>+</button></div><button class="link" data-toggle="'+k+'">Remove</button></div>'
  }).join('')||empty('Choose a few recipes to start your shopping list.','Find recipes','backToSearch()')
 }
 function backToSearch(){view('browse')}
-function setMum(k,v){selected[k].mum=v;redraw()}
-function closeDish(){$('recipe').close()}
+function setMum(k,v){setSize(k,v?'three':original(k))}
+function closeDish(){$('recipe').close();preview=null}
+$('recipe').addEventListener('close',()=>{preview=null});
 function openDish(k){current=k;fillDish();if(!$('recipe').open)$('recipe').showModal();$('recipe').scrollTop=0}
 $('recipe').addEventListener('click',e=>{if(e.target!==$('recipe'))return;const r=$('recipe').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDish()})
 function amount(n){return String(Math.round(n*100)/100)}
 function format(n,u){return amount(n)+(u?' '+({cloves:n===1?'clove':'cloves',pinches:n===1?'pinch':'pinches',leaves:n===1?'leaf':'leaves'}[u]||u):'')}
 function qty(n,u,k){return format(n,u)+' '+(k==='eggs'&&n===1?'egg':k)}
 function fillDish(){
- const k=current,d=book[k],v=selected[k],mum=v&&v.mum;
+ const k=current,d=book[k],v=selected[k],part=portions(k),extras=displayExtras(d,part);
+ $('choice').hidden=!!preview;
  $('choice').textContent=v?'Remove from list':'Add to list';
  const source=k[0]==='B'&&Number(k.slice(1))>=13?'A'+(Number(k.slice(1))-12):'';
  $('inside').innerHTML='<h2 id="recipeName">'+d.name+'</h2>'+(d.desc?'<p>'+d.desc+'</p>':'')+'<p class="muted">'+k+' · '+time(k)+' · '+unit(k)+(d.gear?' · '+d.gear:'')+'</p>'+
  (source?'<p>Use a frozen portion or open the bake. <button class="link" data-open="'+source+'">'+book[source].name+'</button></p>':'')+
- '<h3>Ingredients</h3><ul class="cols">'+d.items.map(a=>'<li>'+qty(...a)+'</li>').join('')+'</ul>'+
- (d.extras.length?'<p><b>Also needed</b> · '+d.extras.join(', ')+'</p>':'')+
- (mum?'<aside><b>For three</b> · Use '+d.items.map(([n,u,k])=>qty(Math.round(n*1.6),u,k)).join(', ')+'. Scale the liquids and seasonings to match.</aside>':'')+
- '<h3>Method</h3><ol>'+d.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+
+ sizePicker(k)+(part.m===1?'':'<p class="partInfo">Quantities adjusted for '+unit(k)+'. Keep pieces the same thickness and check doneness. Use a smaller pot for reduced soup portions.</p>')+
+ '<h3>Ingredients</h3><ul class="cols">'+part.items.map(a=>'<li>'+qty(...a)+'</li>').join('')+'</ul>'+
+ (extras.length?'<p><b>Also needed</b> · '+extras.join(', ')+'</p>':'')+
+
+ '<h3>Method</h3><ol>'+method(k,d,part.m).map(s=>'<li>'+s+'</li>').join('')+'</ol>'+
  (d.tip?'<aside>'+d.tip+'</aside>':'')+(d.items.some(v=>v[2]==='borș')?'<p class="muted">Borș is a fermented sour liquid made from wheat bran. Lovage is leuștean in Romanian.</p>':'')+
  (k[0]==='B'?'<p class="muted">These are starting portions for one child. Adjust to appetite.</p>':'')+
- (v?'<p class="muted">In your list · '+v.n+' × this recipe'+(mum?' with Mum':'')+'. Instructions are for one batch.</p>':'')
+ (v?'<p class="muted">In your list · '+v.n+' × this recipe'+'. Instructions are for one batch.</p>':'')
 }
 function printDish(){
  $('paper').innerHTML=$('inside').innerHTML.replace('id="recipeName"','');
@@ -188,13 +288,13 @@ function category(k,pantry){
 }
 function totals(){
  const map=new Map();
- for(const [key,{n,mum}] of Object.entries(selected)){
-  const d=book[key];
+ for(const [key,{n,size}] of Object.entries(selected)){
+  const d=portions(key,size);
   for(const [batch,extra] of [[d.items,false],[d.pantry,true]]){
    for(const [base,u,k] of batch){
     const id=k+'|'+u;
     const a=map.get(id)||{k,u,qty:0,group:category(k,extra)};
-    a.qty+=n*(mum?(extra?base*1.6:Math.round(base*1.6)):base);
+    a.qty+=n*base;
     map.set(id,a)
    }
   }
@@ -212,7 +312,7 @@ function drawShop(){
  const items=totals(),ks=Object.keys(selected);
  $('actions').hidden=!items.length;
  if(!items.length){$('groceries').innerHTML=empty('Add a recipe first to generate a shopping list.','Browse recipes','backToSearch()');return}
- $('groceries').innerHTML='<div class="topbar"><p>'+ks.length+' recipe'+(ks.length===1?'':'s')+' · <span id="progress"></span></p><button class="link" onclick="view(\'cart\')">Edit recipes</button></div><p class="muted">'+ks.map(k=>selected[k].n+' × '+book[k].name+(selected[k].mum?' (+ Mum)':'')).join(' · ')+'</p><div class="groups">'+departments.map((dept,i)=>{
+ $('groceries').innerHTML='<div class="topbar"><p>'+ks.length+' recipe'+(ks.length===1?'':'s')+' · <span id="progress"></span></p><button class="link" onclick="view(\'cart\')">Edit recipes</button></div><p class="muted">'+ks.map(k=>selected[k].n+' × '+book[k].name+' ('+unit(k,selected[k].size)+')').join(' · ')+'</p><div class="groups">'+departments.map((dept,i)=>{
   const rows=items.filter(a=>a.group===i);
   return rows.length?'<section><h3>'+dept+'</h3>'+rows.map(a=>'<label class="item"><input type="checkbox" onchange="tick(this)" value="'+a.id+'" '+(ticks[a.id]?'checked':'')+'><span>'+a.k+'</span><b>'+format(a.qty,a.u)+'</b></label>').join('')+'</section>':''
  }).join('')+'</div><aside>Use raw meat and fish weights unless marked cooked. Grains, pasta and red lentils are dry weights. Tinned foods are drained. Round up to pack sizes. Water is left off the list.</aside>'+
@@ -226,5 +326,133 @@ async function copyList(){
  try{await navigator.clipboard.writeText(s);$('copyNote').textContent='Shopping list copied.'}
  catch{$('copyNote').innerHTML='<p>Select and copy the shopping list below.</p><textarea id="manual" rows="9" style="width:100%" readonly></textarea>';$('manual').value=s;$('manual').select()}
 }
+let draft=[],slots=[],prefs={Lunch:'solo',Dinner:'pair',Breakfast:'child'},subset='Lunch|Dinner';
+function startPlan(){
+ if(serving){prefs.Lunch=serving;prefs.Dinner=serving}else{prefs.Lunch='solo';prefs.Dinner='pair'}
+ $('mealCount').value=String(subset.split('|').length);
+ sets(false);$('planner').showModal();$('planner').scrollTop=0
+}
+function endPlan(){$('planner').close();invalidate()}
+function invalidate(){
+ draft=[];$('draft').innerHTML='';$('keep').hidden=true;$('notice').textContent='';$('roll').textContent='Generate menu'
+}
+function setSlots(){sets(true)}
+function sets(reset){
+ const n=Number($('mealCount').value);
+ const opts={1:['Dinner','Lunch','Breakfast'],2:['Lunch|Dinner','Breakfast|Lunch','Breakfast|Dinner'],3:['Breakfast|Lunch|Dinner']}[n];
+ if(reset||!opts.includes(subset))subset=opts[0];
+ slots=subset.split('|');
+ $('mealSetup').innerHTML=(n===3?'':'<label>Meals<select id="mealNames" onchange="subset=this.value;sets(false)">'+opts.map(x=>'<option value="'+x+'" '+(x===subset?'selected':'')+'>'+x.split('|').join(' + ')+'</option>').join('')+'</select></label>')+slots.map(s=>'<label>'+s+'<select aria-label="'+s+' portions" data-slot="'+s+'" '+(s==='Breakfast'?'disabled':'')+'>'+optionList(s==='Breakfast'?['child']:['solo','pair','three'],prefs[s])+'</select></label>').join('');
+ $('soups').disabled=slots.length===1&&slots[0]==='Breakfast';
+ $('planNotes').textContent='Uses the full recipe collection, excluding dishes already in My list. Lunch and dinner get different proteins. '+(slots.includes('Breakfast')?'There are 16 child breakfasts. ':'')+'Swap individual dishes before saving. For planning, a shared meal uses about 1.6 adult portions.';
+ invalidate()
+}
+document.addEventListener('change',e=>{const s=e.target.dataset?.slot;if(s){prefs[s]=e.target.value;invalidate()}});
+function shuffle(a){
+ a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a
+}
+function generate(days,meals,portionsByMeal,includeSoup,repeat){
+ if(!Number.isInteger(days)||days<1||days>28)throw Error('Choose a whole number of days from 1 to 28.');
+ const pool=Object.keys(book).filter(k=>!selected[k]&&(k[0]!=='C'||includeSoup));
+ const b=pool.filter(k=>k[0]==='B'),main=pool.filter(isMain);
+ const mains=meals.filter(m=>m!=='Breakfast'),need=mains.length;
+ if(meals.includes('Breakfast')&&(!b.length||!repeat&&days>b.length))throw Error('There are '+b.length+' unused breakfasts. Choose fewer days, remove breakfast or '+(b.length?'allow repeats.':'remove a breakfast from My list.'));
+ if(need&&(!main.length||!repeat&&days*need>main.length))throw Error('There are '+main.length+' unused mains. Choose fewer days, enable ciorbă or free up recipes in My list.');
+ const group=k=>book[k].group;
+ if(need===2&&new Set(main.map(group)).size<2)throw Error('Two different protein groups are needed. Free up recipes in My list or include soups.');
+ if(need===2&&!repeat){
+  const largest=Math.max(...proteins.map(g=>main.filter(k=>group(k)===g).length));
+  const maxDays=Math.min(Math.floor(main.length/2),main.length-largest);
+  if(days>maxDays)throw Error('Up to '+maxDays+' days are possible with different lunch and dinner proteins and no repeats. Choose fewer days, include soups or allow repeats.')
+ }
+ let result=[],used=new Map(),counts={},previous='',lastBreakfast='';
+ function record(k,meal,day){
+  result.push({k,meal,day,size:portionsByMeal[meal]});
+  used.set(k,(used.get(k)||0)+1)
+ }
+ function options(candidates,meal){
+  return candidates.filter(k=>(!used.has(k)||repeat)&&!result.some(r=>r.k===k&&r.size!==portionsByMeal[meal]))
+ }
+ for(let day=1;day<=days;day++){
+  if(meals.includes('Breakfast')){
+   const first=shuffle(b).sort((a,c)=>(used.get(a)||0)-(used.get(c)||0)||Number(a===lastBreakfast)-Number(c===lastBreakfast))[0];
+   record(first,'Breakfast',day);lastBreakfast=first
+  }
+  if(!need)continue;
+  const left=days-day,avail=main.filter(k=>!used.has(k));
+  let byGroup={};for(const k of avail)byGroup[group(k)]=(byGroup[group(k)]||0)+1;
+  const rank=(k,m)=>{
+   const fast=m==='Lunch'&&day%7!==6&&day%7!==0;
+   return (used.get(k)||0)*200+(fast&&book[k].mins>15?3:0)+(original(k)!==portionsByMeal[m]?1:0)+(k[0]==='C'?1:0)+Math.random()*4
+  };
+  const setsFor=m=>{
+   let map={};for(const k of shuffle(options(main,m))){const g=group(k),cost=rank(k,m);if(!map[g]||cost<map[g].cost)map[g]={k,g,cost}}
+   return Object.values(map)
+  };
+  const first=setsFor(mains[0]),second=need===2?setsFor(mains[1]):[null];
+  let best,score=Infinity;
+  for(const a of first)for(const b of second){
+   if(b&&a.g===b.g)continue;
+   const picks=b?[a,b]:[a];
+   if(need===2){
+    let capacity=0;
+    for(const g of Object.keys(byGroup))capacity+=Math.min(left,byGroup[g]-picks.filter(x=>x.g===g&&!used.has(x.k)).length);
+    if(capacity<left*2&&(!repeat||avail.length>=(left+1)*2&&Object.values(byGroup).reduce((n,c)=>n+Math.min(c,left+1),0)>=(left+1)*2))continue
+   }
+   const cost=picks.reduce((n,x)=>n+x.cost+(counts[x.g]||0)*0.85,0)+(a.g===previous?5:0)+(b&&a.k[0]==='C'&&b.k[0]==='C'?30:0)+Math.random()*3;
+   if(cost<score){score=cost;best=picks}
+  }
+  if(!best)throw Error('Too few different proteins for this many days. Include soups, reduce the number of days or allow repeats.');
+  best.forEach((p,i)=>{record(p.k,mains[i],day);counts[p.g]=(counts[p.g]||0)+1;previous=p.g})
+ }
+ return result
+}
+function makePlan(){
+ invalidate();
+ try{draft=generate(Number($('numDays').value),slots,prefs,$('soups').checked,$('repeat').checked);paintPlan()}
+ catch(err){$('notice').textContent=err.message}
+}
+function swapOne(index){
+ const old=draft[index],taken=new Set(draft.map(r=>r.k));
+ let choices=Object.keys(book).filter(k=>!selected[k]&&!taken.has(k)&&(old.meal==='Breakfast'?k[0]==='B':isMain(k)&&($('soups').checked||k[0]!=='C')&&!draft.some((r,i)=>i!==index&&r.day===old.day&&book[r.k].group===book[k].group)));
+ if(!choices.length&&$('repeat').checked)choices=draft.filter(r=>r.k!==old.k&&r.size===old.size&&!draft.some((a,i)=>i!==index&&a.day===old.day&&book[a.k].group===book[r.k].group)).map(r=>r.k);
+ if(!choices.length){$('notice').textContent='No unused alternative for this meal. Try another menu.';return}
+ old.k=shuffle(choices)[0];paintPlan()
+}
+function paintPlan(){
+ $('keep').hidden=false;$('roll').textContent='Shuffle again';
+ const count=new Set(draft.map(r=>r.k)).size;
+ $('notice').textContent=draft.length+' meals · '+count+' different recipes'+(draft.length===count?' · No repeats':'');
+ let out='',day=0;
+ draft.forEach((r,i)=>{
+  const d=book[r.k];
+  if(day!==r.day){if(day)out+='</section>';day=r.day;out+='<section class="planDay"><h3>Day '+day+'</h3>'}
+  out+='<div class="planLine"><strong>'+r.meal+'</strong><button class="dish" onclick="previewDish('+i+')"><span class="name">'+d.name+'</span><span class="meta">'+d.group+' · '+time(r.k)+' · '+randomLabel(r.k,r.size)+'</span></button><button class="link" aria-label="Swap day '+r.day+' '+r.meal+'" onclick="swapOne('+i+')">Swap</button></div>'
+ });
+ $('draft').innerHTML=out+'</section><div class="planActions"><span class="muted">'+day+' day'+(day===1?'':'s')+' · '+draft.length+' meals</span><button class="solid" onclick="commitPlan()">Add to my list</button></div>'
+}
+function previewDish(i){preview=draft[i];openDish(preview.k)}
+function commitPlan(){
+ if(!draft.length)return;
+ const start=Math.max(0,...Object.values(selected).flatMap(v=>(v.slots||[]).map(r=>r.day)));
+ for(const {k,meal,day,size} of draft){
+  if(!selected[k])selected[k]={n:0,size,mum:size==='three',slots:[]};
+  selected[k].n++;selected[k].slots.push({day:day+start,meal})
+ }
+ endPlan();view('cart')
+}
+function calendar(){
+ let rows=Object.entries(selected).flatMap(([k,v])=>(v.slots||[]).map(r=>({...r,k})));
+ if(!rows.length)return '';
+ const pos=['Breakfast','Lunch','Dinner'];
+ rows.sort((a,b)=>a.day-b.day||pos.indexOf(a.meal)-pos.indexOf(b.meal));
+ let out='<details open><summary>My menu · '+rows.length+' meals</summary>',day=0;
+ for(const {day:n,k,meal} of rows){
+  if(day!==n){day=n;out+='<h3 class="sectionTitle">Day '+n+'</h3>'}
+  out+='<div class="planLine"><strong>'+meal+'</strong>'+dish(k)+'<span class="muted">'+book[k].group+'</span></div>'
+ }
+ return out+'</details><h2>Recipes & quantities</h2>'
+}
+
 filters();redraw()
 </script></body></html>
